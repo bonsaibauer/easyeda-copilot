@@ -1,6 +1,6 @@
 ---
 name: easyeda-copilot-mcp
-description: Use when EasyEDA Copilot MCP tools are available. This local skill file is the entry point for EasyEDA schematic, PCB placement, assembly, DRC, preview, and routing workflows.
+description: Use when EasyEDA Copilot MCP tools are available. This local skill file is the entry point for EasyEDA component-library, schematic, PCB placement, assembly, DRC, preview, and routing workflows.
 ---
 
 # EasyEDA Copilot MCP
@@ -12,6 +12,7 @@ The local files in this directory are the documentation source for MCP work. Do 
 ## References
 
 - `circuit-maker/instructions.md`: circuit creation and schematic modification rules.
+- `component-library/instructions.md`: direct EasyEDA/LCSC component search, availability and price interpretation, datasheet retrieval, analysis, and explicit cursor placement.
 - `pcb-layout/dsl.ts`: authoritative PCB placement DSL declarations. Use this before writing `make_pcb_layout` code.
 - `pcb-layout/instructions.md`: PCB placement workflow, heuristics, anti-patterns, and examples.
 - `pcb-layout/mcp-workflow.md`: MCP-specific flow for placement, async operation handling, assembly, preview, and DRC.

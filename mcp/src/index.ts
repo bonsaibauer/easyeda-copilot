@@ -9,6 +9,7 @@ import { registerCircuitTools } from './tools/circuit';
 import { registerDocsTools } from './tools/docs';
 import { registerDrcTools } from './tools/drc';
 import { registerEasyEdaInstancesTools } from './tools/easyeda-instances';
+import { registerLibraryTools } from './tools/library';
 import { DOCS_DIR, SKILL_DOC_PATH } from './utils/dirs';
 
 const MCP_WS_PORT = Number(process.env.EASYEDA_COPILOT_MCP_WS_PORT || 8787);
@@ -77,6 +78,7 @@ async function main() {
     registerDocsTools(server, bridge);
     registerDrcTools(server, bridge);
     registerEasyEdaInstancesTools(server, bridge);
+    registerLibraryTools(server, bridge);
 
     const transport = new StdioServerTransport();
 

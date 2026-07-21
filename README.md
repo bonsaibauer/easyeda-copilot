@@ -25,6 +25,7 @@ EasyEDA Copilot adds an AI design layer to EasyEDA Pro:
 - **Generate circuits from text**: describe the circuit you need and let the agent assemble a schematic proposal.
 - **Complete existing schematics**: attach selected circuit fragments and ask Copilot to add, replace or connect parts.
 - **Search LCSC components**: find parts from natural-language requirements and electrical characteristics.
+- **Inspect the EasyEDA library through MCP**: search EasyEDA or LCSC identities, compare JLCPCB assembly data, stock and price, retrieve datasheets, and place the selected part on the schematic cursor.
 - **Use reusable blocks**: insert reviewed standard subcircuits such as regulators, interfaces and protection blocks.
 - **Explain and analyze circuits**: discuss schematic behavior, signal flow and design tradeoffs.
 - **Run SPICE simulations**: simulate supported circuits and inspect selected models before trusting the result.

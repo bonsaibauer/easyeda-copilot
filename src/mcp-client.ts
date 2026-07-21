@@ -4,6 +4,14 @@ import { checkpointer } from './eda/checkpointer';
 import { checkPcbDrc } from './eda/drc';
 import { getPcb, getPcbRaw, inspectComponent, inspectNet } from './eda/pcb';
 import { getSchematic } from './eda/schematic';
+import {
+    getEasyEdaComponentDetails,
+    placeEasyEdaComponent,
+    searchEasyEdaLibrary,
+    type GetEasyEdaComponentDetailsInput,
+    type PlaceEasyEdaComponentInput,
+    type SearchEasyEdaLibraryInput,
+} from './eda/library-search';
 import '@copilot/shared/types/eda';
 import { ExplainCircuit } from '@copilot/shared/types/circuit';
 import PQueue from 'p-queue';
@@ -869,6 +877,21 @@ async function handleMessage(message: McpMessage, connectionEpoch: number) {
 
     try {
         eda.sys_Log.add(`MCP event: ${message.event}`, ESYS_LogType.INFO);
+
+        if (message.event === 'search-easyeda-library') {
+            reply(true, await searchEasyEdaLibrary(body as unknown as SearchEasyEdaLibraryInput));
+            return;
+        }
+
+        if (message.event === 'get-easyeda-component-details') {
+            reply(true, await getEasyEdaComponentDetails(body as unknown as GetEasyEdaComponentDetailsInput));
+            return;
+        }
+
+        if (message.event === 'place-easyeda-component') {
+            reply(true, await placeEasyEdaComponent(body as unknown as PlaceEasyEdaComponentInput));
+            return;
+        }
 
         if (message.event === 'get-schematic') {
             const primitiveIds = await eda.sch_PrimitiveComponent.getAllPrimitiveId().catch(() => []);

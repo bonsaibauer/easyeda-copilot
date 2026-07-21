@@ -18,6 +18,14 @@ It connects MCP clients such as Codex or Claude Code to EasyEDA Desktop through 
 4. Open the target schematic or PCB document.
 5. EasyEDA Copilot connects automatically. Use `Copilot -> MCP` only to pause or resume scanning.
 
+## Component Library Workflow
+
+The MCP integration can search the component library available through the connected EasyEDA Desktop instance, return EasyEDA and LCSC identities, show JLCPCB assembly status and part class, expose available stock and price data, download datasheets for analysis, and attach an explicitly selected component to the schematic cursor.
+
+Use `search_easyeda_library` first, inspect a candidate with `get_easyeda_component_details`, optionally retrieve its PDF with `download_component_datasheet`, then call `place_easyeda_component` only after selection. Exact LCSC numbers receive full lookup coverage. Free-text LCSC searches are marked as partial because EasyEDA's public extension API does not expose the separate LCSC user-interface search engine.
+
+Assembly, stock, and price values are snapshots and may be absent. The tools distinguish supported, unsupported, and unknown JLCPCB status. They do not place orders, create PCBA quotations, or confirm the user's final schematic click.
+
 ## PCB Workflow
 
 PCB features are available through MCP clients, not through the built-in Copilot chat.
